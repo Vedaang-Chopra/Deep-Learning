@@ -120,18 +120,23 @@ class FlashSelfAttention(nn.Module):
         
         assert config.emb_dim % config.n_head ==0 ## THis ensures embedding is split properly across the heads
         
-        ## 
-        self.c_attn = nn.Linear(config.emb_dim, 3 * config.emb_dim)
+        ## Configuraitons for Attention 
         
-        self.c_proj = nn.Linear(config.emb_dim, config.emb_dim)
+        self.embd_dim = config.embd_dim
+        self.n_head = config.n_head
+        self.context_len = config.context_len
+        
+        
+        
+        self.c_attn = nn.Linear(self.embd_dim, 3 * self.embd_dim)
+        
+        self.c_proj = nn.Linear(self.embd_dim, self.embd_dim)
         self.c_proj.NANOGPT_SCALE_INIT =1
         ## Regularization 
-        self.n_head = config.n_head
-        self.n_embd = config.emb_dim
         
         self.register_buffer("bias", 
-                            torch.tril(torch.ones(config.context_len, config.context_len)).view(
-                            1, 1, config.context_len, config.context_len
+                            torch.tril(torch.ones(self.context_len, self.context_len)).view(
+                            1, 1, self.context_len, self.context_len
                             ))
         
     def forward(self, x):

@@ -43,7 +43,6 @@ class TokenandPosEmbedding(nn.Module):
         
         def forward(self, x_in:torch.Tensor):            
             embed_val = self.token_layer(x_in)
-            
             return self.embd_layer
 
 
