@@ -1,0 +1,1 @@
+{"train/grad_norm":5.15625,"train/tokens_per_sec":34470.88975200534,"train/step_ms":475.299596786499,"_wandb":{"runtime":93},"_runtime":93.007811448,"train/loss":0.39453125,"_step":115,"train/lr":1e-05,"_timestamp":1.7943649601870198e+09}

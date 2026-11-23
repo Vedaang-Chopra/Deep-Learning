@@ -3,7 +3,7 @@ import torch.nn as nn
 from typing import Tuple
 
 
-from model_training.framework.model.load_model.siglip.config import SiglipVisionConfig
+from model_training.framework.model.load_model.configs.siglip import SiglipVisionConfig
 from model_training.framework.model.components.other.normalization.layer_norm import LayerNorm
 
 from model_training.framework.model.components.attention.mha import MultiHeadAttention as SiglipAttention
@@ -26,18 +26,7 @@ class SiglipEncoderLayer(nn.Module):
                 self.embd_dim = config.hidden_size
                 self.embd_dim = config.hidden_size
                 
-                transformer_config = TransformerConfig(
-                max_seq_len=(config.image_size // config.patch_size) ** 2,
-                d_model=config.hidden_size,
-                n_layers=config.num_hidden_layers,
-                n_heads=config.num_attention_heads,
-                n_kv_heads=config.num_attention_heads,
-                d_ff=config.intermediate_size,
-                rms_eps=config.layer_norm_eps,
-                dropout=config.dropout,
-                use_rope=True,
-                )
-                self.self_attn = SiglipAttention(transformer_config)
+                self.self_attn = SiglipAttention(config.attention_config)
                 
                 self.layer_norm1 = nn.LayerNorm(self.embd_dim, eps= config.layer_norm_eps)
                 
@@ -50,7 +39,7 @@ class SiglipEncoderLayer(nn.Module):
                 
                 
                 hidden_states = self.layer_norm1(hidden_states)
-                hidden_states, _ = self.self_attn(hidden_states)
+                hidden_states = self.self_attn(hidden_states)
                 
                 hidden_states= residual + hidden_states
                 

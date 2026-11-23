@@ -1,0 +1,107 @@
+{
+  "os":  "Linux-6.8.0-111-generic-x86_64-with-glibc2.39",
+  "python":  "CPython 3.13.2",
+  "startedAt":  "2026-11-10T07:29:34.691005Z",
+  "program":  "/Users/vedaangchopra/all_data/complete_technical_work/reference_and_learning_content/deep_learning/model_training/post_training/02-sft/01_instruct_tuning.ipynb",
+  "codePath":  "/Users/vedaangchopra/all_data/complete_technical_work/reference_and_learning_content/deep_learning/model_training/post_training/02-sft/01_instruct_tuning.ipynb",
+  "git":  {
+    "remote":  "git@github.com:Vedaang-Chopra/Deep-Learning.git",
+    "commit":  "aa45f791dabd37e0f70825c67d1eff5834ccf8f4"
+  },
+  "email":  "dgarg39@gatech.edu",
+  "root":  "/coc/scratch/vchopra/learning_env/Deep-Learning",
+  "host":  "rivertam.cc.gatech.edu",
+  "executable":  "/coc/scratch/vchopra/learning_env/learning_env/bin/python",
+  "cpu_count":  24,
+  "cpu_count_logical":  48,
+  "gpu":  "NVIDIA GeForce RTX 2080 Ti",
+  "gpu_count":  8,
+  "disk":  {
+    "/":  {
+      "total":  "247543074816",
+      "used":  "68736167936"
+    }
+  },
+  "memory":  {
+    "total":  "404294946816"
+  },
+  "cpu":  {
+    "model":  "Intel(R) Xeon(R) Gold 6226 CPU @ 2.70GHz"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA GeForce RTX 2080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  4352,
+      "architecture":  "Turing",
+      "uuid":  "GPU-594f7783-80f0-17a3-b271-0c83915407e5",
+      "pciBusId":  "00000000:1B:00.0",
+      "numaNode":  0
+    },
+    {
+      "name":  "NVIDIA GeForce RTX 2080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  4352,
+      "architecture":  "Turing",
+      "uuid":  "GPU-cbb6b04c-8840-be8f-8756-b7747e1c9f78",
+      "pciBusId":  "00000000:1C:00.0",
+      "numaNode":  0
+    },
+    {
+      "name":  "NVIDIA GeForce RTX 2080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  4352,
+      "architecture":  "Turing",
+      "uuid":  "GPU-24f40d30-f382-fe73-4eaf-8fe90822042a",
+      "pciBusId":  "00000000:1D:00.0",
+      "numaNode":  0
+    },
+    {
+      "name":  "NVIDIA GeForce RTX 2080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  4352,
+      "architecture":  "Turing",
+      "uuid":  "GPU-08886f9b-4768-3c82-765a-407f3d8a1ee9",
+      "pciBusId":  "00000000:1E:00.0",
+      "numaNode":  0
+    },
+    {
+      "name":  "NVIDIA GeForce RTX 2080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  4352,
+      "architecture":  "Turing",
+      "uuid":  "GPU-1074170f-9e9e-b121-a6bc-dd71e9de967c",
+      "pciBusId":  "00000000:B2:00.0",
+      "numaNode":  1
+    },
+    {
+      "name":  "NVIDIA GeForce RTX 2080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  4352,
+      "architecture":  "Turing",
+      "uuid":  "GPU-2ea66ccc-0aca-f987-371d-5655589f597d",
+      "pciBusId":  "00000000:B3:00.0",
+      "numaNode":  1
+    },
+    {
+      "name":  "NVIDIA GeForce RTX 2080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  4352,
+      "architecture":  "Turing",
+      "uuid":  "GPU-4f01da65-8a9a-5a6d-2373-8dab491779f1",
+      "pciBusId":  "00000000:B4:00.0",
+      "numaNode":  1
+    },
+    {
+      "name":  "NVIDIA GeForce RTX 2080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  4352,
+      "architecture":  "Turing",
+      "uuid":  "GPU-2d00de8f-6e65-a240-2b4e-5d12ebf83d56",
+      "pciBusId":  "00000000:B5:00.0",
+      "numaNode":  1
+    }
+  ],
+  "cudaVersion":  "12.9",
+  "writerId":  "01a1c45c-bdf9-7148-9fb5-5f529b39956a"
+}

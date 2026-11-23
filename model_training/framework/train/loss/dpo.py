@@ -23,10 +23,7 @@ def compute_logprobs(logits, input_ids, response_mask):
     log_probs = F.log_softmax(logits, dim=-1)
     
     # Gather the log probabilities for the actual labels
-    target_logprobs = log_probs.gather(
-        dim=-1,
-        index=labels.unsqueeze(-1)
-    ).squeeze(-1)
+    target_logprobs = log_probs.gather(dim=-1,index=labels.unsqueeze(-1)).squeeze(-1)
     
     if response_mask is not None:
         # Apply the mask to filter out padding tokens

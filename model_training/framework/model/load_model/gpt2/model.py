@@ -9,12 +9,13 @@ from transformers import GPT2LMHeadModel
 
 from model_training.framework.model.components.attention.self_attn import FlashCausalSelfAttention
 from model_training.framework.model.components.ffn.gpt2_ffn import MLP
+from model_training.framework.model.load_model.configs.gpt2 import GPT2Config
 
 
 
 class Block(nn.Module):
     
-    def __init__(self, config, *args, **kwargs):
+    def __init__(self, config: GPT2Config, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.config = config
         
@@ -33,7 +34,7 @@ class Block(nn.Module):
 
 class GPT(nn.Module):
     
-    def __init__(self, config, *args, **kwargs):
+    def __init__(self, config: GPT2Config, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.config = config
         

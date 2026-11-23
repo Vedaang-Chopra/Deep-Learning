@@ -2,9 +2,11 @@ import torch
 import torch.nn as nn
 from torch.nn import functional as F
 
+from model_training.framework.model.load_model.configs.qwen3 import Qwen3ModelConfig
+
 class Qwen3FFn(nn.Module):
     
-    def __init__(self, config):
+    def __init__(self, config: Qwen3ModelConfig):
         super().__init__()
         
         
@@ -22,10 +24,8 @@ class Qwen3FFn(nn.Module):
         self.down_proj = nn.Linear(self.hidden_dim, self.emb_dim, bias= False, dtype=self.dtype)
                 
     
-        def forward(self, x: torch.Tensor):
-            x_fc1 = self.gate_proj(x)
-            x_fc2 = self.up_proj(x)
-            x = self.down_proj(F.silu(x_fc1) * x_fc2)
-            return x
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        gate = self.gate_proj(x)
+        value = self.up_proj(x)
+        return self.down_proj(F.silu(gate) * value)
     
-            

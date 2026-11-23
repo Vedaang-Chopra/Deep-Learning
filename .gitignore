@@ -8,6 +8,7 @@ datasets/
 # Local runtimes and rebuildable package/model caches
 **/.venv/
 **/.hf-cache/
+model_training/.hf/
 **/.pip-cache/
 **/.conda-pkgs/
 **/.tiktoken-cache/

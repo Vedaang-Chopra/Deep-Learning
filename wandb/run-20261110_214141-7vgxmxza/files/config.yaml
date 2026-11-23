@@ -1,0 +1,113 @@
+_wandb:
+    value:
+        cli_version: 0.31.0
+        e:
+            01a1c87b-87e6-7bb6-947e-efb8c7840e99:
+                codePath: /Users/vedaangchopra/all_data/complete_technical_work/reference_and_learning_content/deep_learning/model_training/post_training/02-sft/01_instruct_tuning.ipynb
+                cpu:
+                    model: AMD EPYC 7452 32-Core Processor
+                cpu_count: 64
+                cpu_count_logical: 128
+                cudaVersion: "12.9"
+                disk:
+                    /:
+                        total: "231860621312"
+                        used: "84900270080"
+                email: dgarg39@gatech.edu
+                executable: /coc/scratch/vchopra/learning_env/learning_env/bin/python
+                git:
+                    commit: aa45f791dabd37e0f70825c67d1eff5834ccf8f4
+                    remote: git@github.com:Vedaang-Chopra/Deep-Learning.git
+                gpu: NVIDIA A40
+                gpu_count: 8
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      numaNode: 0
+                      pciBusId: "00000000:01:00.0"
+                      uuid: GPU-a34c943c-d7a8-9777-cf0b-2fa025a36e95
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      numaNode: 0
+                      pciBusId: "00000000:25:00.0"
+                      uuid: GPU-5c0d6d9e-333a-62ca-93fd-b3caef752413
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      numaNode: 0
+                      pciBusId: "00000000:41:00.0"
+                      uuid: GPU-14a10075-eb09-71b9-d125-c8c14f86a306
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      numaNode: 0
+                      pciBusId: 00000000:61:00.0
+                      uuid: GPU-a0ad8cba-940d-d081-34e8-5f86a2797e8b
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      numaNode: 1
+                      pciBusId: 00000000:81:00.0
+                      uuid: GPU-57e6dd03-4365-b07b-81c7-dd7c372ce5cc
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      numaNode: 1
+                      pciBusId: 00000000:A1:00.0
+                      uuid: GPU-d66979f0-6194-eea2-ea93-5a01781d20b9
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      numaNode: 1
+                      pciBusId: 00000000:C1:00.0
+                      uuid: GPU-be093ff1-7675-0abc-de22-555f8307cf8e
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      numaNode: 1
+                      pciBusId: 00000000:E1:00.0
+                      uuid: GPU-561c5198-2e4f-e8d9-69bf-d8c2825c29cd
+                host: inara.cc.gatech.edu
+                memory:
+                    total: "540841136128"
+                os: Linux-6.8.0-111-generic-x86_64-with-glibc2.39
+                program: /Users/vedaangchopra/all_data/complete_technical_work/reference_and_learning_content/deep_learning/model_training/post_training/02-sft/01_instruct_tuning.ipynb
+                python: CPython 3.13.2
+                root: /coc/scratch/vchopra/learning_env/Deep-Learning
+                startedAt: "2026-11-11T02:41:41.328624Z"
+                writerId: 01a1c87b-87e6-7bb6-947e-efb8c7840e99
+        m: []
+        python_version: 3.13.2
+        t:
+            "1":
+                - 1
+                - 11
+                - 41
+                - 49
+                - 51
+            "2":
+                - 1
+                - 11
+                - 41
+                - 49
+                - 51
+            "3":
+                - 2
+                - 61
+            "4": 3.13.2
+            "5": 0.31.0
+            "6": 5.22.2
+            "8":
+                - 1
+            "12": 0.31.0
+            "13": linux-x86_64

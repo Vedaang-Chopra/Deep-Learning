@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from pathlib import Path
 
-from model_training.framework.model.load_model.qwen3.config import Qwen3ModelConfig
+from model_training.framework.model.load_model.configs.qwen3 import Qwen3ModelConfig
 from transformers import AutoModelForCausalLM
 
 from model_training.framework.model.components.attention.mha import CausalMultiHeadAttention
@@ -21,13 +21,13 @@ class Qwen3Block(nn.Module):
     
         ## Step-2: - Setup all layers 
         # 1. Input Pre Layer Norm 
-        self.input_layernorm = RMSNorm(dim= self.emb_dim)
+        self.input_layernorm = RMSNorm(dim=self.emb_dim, eps=config.rms_norm_eps)
         
         # 2. Grouped Query Attention
-        self.self_attn = CausalMultiHeadAttention(config)
+        self.self_attn = CausalMultiHeadAttention(config.attention_config, dtype=config.dtype)
         
         # 3. 2nd Layer Norm 
-        self.post_attention_layernorm = RMSNorm(dim= self.emb_dim)
+        self.post_attention_layernorm = RMSNorm(dim=self.emb_dim, eps=config.rms_norm_eps)
         
         # 4. Feed Forward Layer
         self.mlp = Qwen3FFn(config)
@@ -83,7 +83,7 @@ class Qwen3Model(nn.Module):
         
         
         # 3. Final Layer Norm
-        self.norm = RMSNorm(dim= self.emb_dim)
+        self.norm = RMSNorm(dim=self.emb_dim, eps=config.rms_norm_eps)
         
         # 4. Final Linear Layer
         self.lm_head = nn.Linear(self.emb_dim , self.vocab_size, bias=False, dtype = self.dtype)

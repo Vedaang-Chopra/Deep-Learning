@@ -3,29 +3,28 @@ import torch.nn as nn
 from torch.nn import functional as F
 import math
 
+from model_training.framework.model.load_model.configs.gpt2 import GPT2Config
+
 
 class FlashCausalSelfAttention(nn.Module):
-    def __init__(self, config, *args, **kwargs):
+    def __init__(self, config: GPT2Config, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        
-        assert config.emb_dim % config.n_head ==0 ## THis ensures embedding is split properly across the heads
-        
-        ## 
-        self.c_attn = nn.Linear(config.emb_dim, 3 * config.emb_dim)
-        
-        self.c_proj = nn.Linear(config.emb_dim, config.emb_dim)
+        attention = config.attention_config
+        if not attention.causal:
+            raise ValueError("FlashCausalSelfAttention requires a causal attention config")
+
+        self.c_attn = nn.Linear(config.emb_dim, 3 * config.emb_dim, bias=attention.qkv_bias)
+        self.c_proj = nn.Linear(config.emb_dim, config.emb_dim, bias=attention.output_bias)
         self.c_proj.NANOGPT_SCALE_INIT =1
-        ## Regularization 
         self.n_head = config.n_head
         self.n_embd = config.emb_dim
-        
-        self.register_buffer("bias", 
-                            torch.tril(torch.ones(config.context_len, config.context_len)).view(
-                            1, 1, config.context_len, config.context_len
-                            ))
+        self.context_len = attention.max_position_embeddings
+        self.dropout = attention.attention_dropout
         
     def forward(self, x):
-        B, T, C = x.size()          # Batch Size, Sequence Length, Embedding Dimensionality
+        B, T, C = x.size()
+        if T > self.context_len:
+            raise ValueError("sequence exceeds context_len")
         
         qkv = self.c_attn(x)
         
@@ -43,7 +42,10 @@ class FlashCausalSelfAttention(nn.Module):
         
         # y = att@v
         
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        y = F.scaled_dot_product_attention(
+            q, k, v, is_causal=True,
+            dropout_p=self.dropout if self.training else 0.0,
+        )
         
         y = y.transpose(1,2).contiguous().view(B, T, C)
         
@@ -56,7 +58,7 @@ class FlashCausalSelfAttention(nn.Module):
 
 
 class CausalSelfAttention(nn.Module):
-    def __init__(self, config, *args, **kwargs):
+    def __init__(self, config: GPT2Config, *args, **kwargs):
         super().__init__(*args, **kwargs)
         
         assert config.emb_dim % config.n_head ==0 ## THis ensures embedding is split properly across the heads
@@ -115,7 +117,7 @@ class CausalSelfAttention(nn.Module):
 
 
 class FlashSelfAttention(nn.Module):
-    def __init__(self, config, *args, **kwargs):
+    def __init__(self, config: GPT2Config, *args, **kwargs):
         super().__init__(*args, **kwargs)
         
         assert config.emb_dim % config.n_head ==0 ## THis ensures embedding is split properly across the heads

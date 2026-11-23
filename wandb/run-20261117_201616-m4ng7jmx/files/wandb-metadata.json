@@ -1,0 +1,107 @@
+{
+  "os":  "Linux-6.8.0-111-generic-x86_64-with-glibc2.39",
+  "python":  "CPython 3.13.2",
+  "startedAt":  "2026-11-18T01:16:16.597010Z",
+  "program":  "01_test_multi_gpu-jvsc-eebbb182-0952-4cd1-9139-030af9986887af2eceb5-1ca3-4a17-a973-44713808d82e.ipynb",
+  "codePath":  "01_test_multi_gpu-jvsc-eebbb182-0952-4cd1-9139-030af9986887af2eceb5-1ca3-4a17-a973-44713808d82e.ipynb",
+  "git":  {
+    "remote":  "git@github.com:Vedaang-Chopra/Deep-Learning.git",
+    "commit":  "aa45f791dabd37e0f70825c67d1eff5834ccf8f4"
+  },
+  "email":  "vedaangchopra@hotmail.com",
+  "root":  "/coc/scratch/vchopra/learning_env/Deep-Learning",
+  "host":  "inara.cc.gatech.edu",
+  "executable":  "/coc/scratch/vchopra/learning_env/learning_env/bin/python",
+  "cpu_count":  64,
+  "cpu_count_logical":  128,
+  "gpu":  "NVIDIA A40",
+  "gpu_count":  8,
+  "disk":  {
+    "/":  {
+      "total":  "231860621312",
+      "used":  "80358391808"
+    }
+  },
+  "memory":  {
+    "total":  "540841136128"
+  },
+  "cpu":  {
+    "model":  "AMD EPYC 7452 32-Core Processor"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA A40",
+      "memoryTotal":  "48305799168",
+      "cudaCores":  10752,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-a34c943c-d7a8-9777-cf0b-2fa025a36e95",
+      "pciBusId":  "00000000:01:00.0",
+      "numaNode":  0
+    },
+    {
+      "name":  "NVIDIA A40",
+      "memoryTotal":  "48305799168",
+      "cudaCores":  10752,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-5c0d6d9e-333a-62ca-93fd-b3caef752413",
+      "pciBusId":  "00000000:25:00.0",
+      "numaNode":  0
+    },
+    {
+      "name":  "NVIDIA A40",
+      "memoryTotal":  "48305799168",
+      "cudaCores":  10752,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-14a10075-eb09-71b9-d125-c8c14f86a306",
+      "pciBusId":  "00000000:41:00.0",
+      "numaNode":  0
+    },
+    {
+      "name":  "NVIDIA A40",
+      "memoryTotal":  "48305799168",
+      "cudaCores":  10752,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-a0ad8cba-940d-d081-34e8-5f86a2797e8b",
+      "pciBusId":  "00000000:61:00.0",
+      "numaNode":  0
+    },
+    {
+      "name":  "NVIDIA A40",
+      "memoryTotal":  "48305799168",
+      "cudaCores":  10752,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-57e6dd03-4365-b07b-81c7-dd7c372ce5cc",
+      "pciBusId":  "00000000:81:00.0",
+      "numaNode":  1
+    },
+    {
+      "name":  "NVIDIA A40",
+      "memoryTotal":  "48305799168",
+      "cudaCores":  10752,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-d66979f0-6194-eea2-ea93-5a01781d20b9",
+      "pciBusId":  "00000000:A1:00.0",
+      "numaNode":  1
+    },
+    {
+      "name":  "NVIDIA A40",
+      "memoryTotal":  "48305799168",
+      "cudaCores":  10752,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-be093ff1-7675-0abc-de22-555f8307cf8e",
+      "pciBusId":  "00000000:C1:00.0",
+      "numaNode":  1
+    },
+    {
+      "name":  "NVIDIA A40",
+      "memoryTotal":  "48305799168",
+      "cudaCores":  10752,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-561c5198-2e4f-e8d9-69bf-d8c2825c29cd",
+      "pciBusId":  "00000000:E1:00.0",
+      "numaNode":  1
+    }
+  ],
+  "cudaVersion":  "12.9",
+  "writerId":  "01a1ec39-d97e-7097-b169-f018165db24e"
+}
