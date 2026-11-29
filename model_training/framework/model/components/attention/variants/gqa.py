@@ -1,7 +1,7 @@
 """Grouped-query attention component for standalone decoder notebooks."""
 
 from model_training.framework.model.components.attention.mha import CausalMultiHeadAttention
-from model_training.framework.model.load_model.configs.decoder import DecoderConfig
+from model_training.framework.model.load_model.configs.components.decoder import DecoderConfig
 
 
 class GroupedQueryAttention(CausalMultiHeadAttention):

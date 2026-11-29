@@ -3,9 +3,9 @@
 Use :mod:`model_training.framework.model.load_model.configs` in new code.
 """
 
-from model_training.framework.model.load_model.configs.embedding import VisionEmbeddingConfig
-from model_training.framework.model.load_model.configs.encoder import TransformerEncoderConfig
-from model_training.framework.model.load_model.configs.ffn import FFNConfig
+from model_training.framework.model.load_model.configs.components.embedding import VisionEmbeddingConfig
+from model_training.framework.model.load_model.configs.components.encoder import TransformerEncoderConfig
+from model_training.framework.model.load_model.configs.components.ffn import FFNConfig
 from model_training.framework.model.load_model.configs.vit import VisionTransformerConfig
 
 __all__ = [

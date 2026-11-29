@@ -8,7 +8,7 @@ from torch.nn import functional as F
 
 from model_training.framework.model.components.other.normalization.rms_norm import RMSNorm
 from model_training.framework.model.components.other.rope import RotaryPositionEmbedding
-from model_training.framework.model.load_model.configs.attention import AttentionConfig
+from model_training.framework.model.load_model.configs.components.attention import AttentionConfig
 
 
 KVCache: TypeAlias = tuple[torch.Tensor, torch.Tensor]

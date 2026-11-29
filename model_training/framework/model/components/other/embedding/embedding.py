@@ -3,9 +3,9 @@ import torch.nn as nn
 
 from typing import Tuple
 
-from model_training.framework.model.load_model.configs.embedding import TokenEmbeddingConfig
+from model_training.framework.model.load_model.configs.components.embedding import TokenEmbeddingConfig
 from model_training.framework.model.load_model.configs.siglip import SiglipVisionConfig
-from model_training.framework.model.load_model.configs.embedding import VisionEmbeddingConfig
+from model_training.framework.model.load_model.configs.components.embedding import VisionEmbeddingConfig
 
 
 

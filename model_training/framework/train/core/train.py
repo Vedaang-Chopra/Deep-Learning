@@ -27,25 +27,48 @@ import time
 
 
 
+
+
+
 def train_model(model, train_components, train_config, logger=None, accelerator: Any | None = None,):
     
     
     if train_config.accumulation_steps < 1:
         raise ValueError("train_config.accumulation_steps must be at least 1")
 
+    
+    ### Step-1:- Set Model to Training Mode 
     print(f"Current Device: {train_config.device}")
     model.train()
     print(f"Model set to Training mode:{model.training}")
     
+    
+    ### Step-2:- Do torch.compile for faster training, as it computes some values
     if train_config.use_compile:
         model = torch.compile(model)
     
     
+    ### Step-3:- Accelerator Setup, DDP(if accelerator is not there simple)
     if accelerator is None:
         device = torch.device(train_config.device)
         model = model.to(device)
         optimizer = train_components.optimizer
-        next_batch = train_components.dataloader.next_batch
+        
+        if hasattr(train_components.dataloader, "next_batch"):
+            # Existing LLM loaders expose their own cycling batch method.
+            next_batch = train_components.dataloader.next_batch
+        else:
+            # Standard PyTorch DataLoader / iterable support for vision and classification notebooks.
+            # Simplify this part 
+            batch_iterator = iter(train_components.dataloader)
+            def next_batch():
+                nonlocal batch_iterator
+                try:
+                    return next(batch_iterator)
+                except StopIteration:
+                    batch_iterator = iter(train_components.dataloader)
+                    return next(batch_iterator)
+                
     else:
         base_loader = train_components.dataloader.loader
         model, optimizer, prepared_loader = accelerator.prepare(model,train_components.optimizer,base_loader)
@@ -73,10 +96,13 @@ def train_model(model, train_components, train_config, logger=None, accelerator:
         
         ### Step-2:- Load the data on Device
         loss_accum = 0.0 ## For keeping track of values 
+        items_processed = 0
         for micro_step in range(0,train_config.accumulation_steps):
 
             # batch = train_components.dataloader.next_batch()
             batch = next_batch()
+            if isinstance(batch, (tuple, list)) and batch and hasattr(batch[0], "shape"):
+                items_processed += batch[0].shape[0]
             
             ## Step-3a: - Do the Forward Pass
             device_type = torch.device(train_config.device).type
@@ -84,7 +110,6 @@ def train_model(model, train_components, train_config, logger=None, accelerator:
             if accelerator is None:
                 device_type = device.type
                 precision = {"bf16": torch.bfloat16, "fp16": torch.float16,}.get(train_config.precision)
-                
                 autocast_context = torch.autocast(device_type=device_type,dtype=precision,enabled=precision is not None)
             else:
                 autocast_context = accelerator.autocast()
@@ -121,10 +146,10 @@ def train_model(model, train_components, train_config, logger=None, accelerator:
         
         # Setup LR with Scheduler
         lr = train_components.scheduler(step=step,  
-                                                total_steps=train_config.num_steps,
-                                                warmup_steps= train_config.warmup_steps,
-                                                peak_lr=train_config.max_lr,
-                                                min_lr= train_config.min_lr)
+                                        total_steps=train_config.num_steps,
+                                        warmup_steps= train_config.warmup_steps,
+                                        peak_lr=train_config.max_lr,
+                                        min_lr= train_config.min_lr)
         
         for param_group in optimizer.param_groups:
             param_group['lr'] = lr
@@ -136,11 +161,10 @@ def train_model(model, train_components, train_config, logger=None, accelerator:
         if torch.device(train_config.device).type == "cuda":
             torch.cuda.synchronize(train_config.device)
         
-        
         end_time = time.time()
         dt = (end_time-start_time)*1000
         
-        tokens_per_second = (train_components.dataloader.batch_size * train_config.seq_length * train_config.accumulation_steps) / (end_time-start_time)
+        items_per_second = items_processed / (end_time - start_time)
         
         if accelerator is None:
             display_loss = loss_accum
@@ -152,7 +176,7 @@ def train_model(model, train_components, train_config, logger=None, accelerator:
             print(
                     f"step {step} | loss: {display_loss.item():.6f} | "
                     f"norm: {norm.item():.2f} | dt: {dt:.2f} ms | "
-                    f"tok/sec:{tokens_per_second:.2f}"
+                    f"items/sec:{items_per_second:.2f}"
                 )
         
             # Log the details
@@ -163,7 +187,7 @@ def train_model(model, train_components, train_config, logger=None, accelerator:
                 "train/loss": display_loss.item(),
                 "train/grad_norm": norm.item(),
                 "train/lr": lr,
-                "train/tokens_per_sec": tokens_per_second,
+                "train/items_per_sec": items_per_second,
                 "train/step_ms": dt,
             },
             step=step,

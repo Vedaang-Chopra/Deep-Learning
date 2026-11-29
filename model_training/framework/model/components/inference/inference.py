@@ -75,7 +75,7 @@ def gen_sample(model, input_batch, max_new_tokens, context_len):
 
 
 @torch.inference_mode()
-def generate_hf_rollout(model, tokenizer, sample, content, DEVICE, n=8):
+def generate_hf_rollout(model, tokenizer, content, DEVICE, n=8):
 
     messages = [{"role": "user", "content": content}]
 

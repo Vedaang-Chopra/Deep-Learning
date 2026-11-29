@@ -4,8 +4,8 @@ from dataclasses import dataclass
 
 import torch
 
-from .attention import AttentionConfig, RotaryEmbeddingConfig
-from .embedding import TokenEmbeddingConfig
+from .components.attention import AttentionConfig, RotaryEmbeddingConfig
+from .components.embedding import TokenEmbeddingConfig
 
 
 @dataclass

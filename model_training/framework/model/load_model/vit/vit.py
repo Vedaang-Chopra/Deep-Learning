@@ -5,7 +5,7 @@ from torch import nn
 
 from model_training.framework.model.components.attention.mha import MultiHeadAttention
 from model_training.framework.model.components.other.embedding.embedding import PatchEmbedding
-from model_training.framework.model.load_model.configs.ffn import FFNConfig
+from model_training.framework.model.load_model.configs.components.ffn import FFNConfig
 from model_training.framework.model.load_model.configs.vit import VisionTransformerConfig
 
 
@@ -83,3 +83,21 @@ class VisionTransformer(nn.Module):
         for layer in self.layers:
             hidden_states = layer(hidden_states)
         return self.final_norm(hidden_states)
+
+class ViTMultiLabelClassifier(nn.Module):
+    """Mean-pool ViT image tokens and predict independent class logits."""
+
+    def __init__(self, encoder: VisionTransformer, num_classes: int):
+        super().__init__()
+        self.hidden_size = encoder.config.hidden_size
+        if num_classes <= 0:
+            raise ValueError("num_classes must be positive")
+        self.num_classes = num_classes
+        self.encoder = encoder
+        self.classifier = nn.Linear(self.hidden_size, self.num_classes)
+
+    def forward(self, image_input: torch.Tensor) -> torch.Tensor:
+        tokens = self.encoder(image_input)
+        pooled = tokens.mean(dim=1)
+        return self.classifier(pooled)
+

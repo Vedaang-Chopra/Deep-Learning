@@ -120,7 +120,7 @@ class FlashSelfAttention(nn.Module):
     def __init__(self, config: GPT2Config, *args, **kwargs):
         super().__init__(*args, **kwargs)
         
-        assert config.emb_dim % config.n_head ==0 ## THis ensures embedding is split properly across the heads
+        assert config.embd_dim % config.n_head ==0 ## THis ensures embedding is split properly across the heads
         
         ## Configuraitons for Attention 
         
@@ -146,7 +146,7 @@ class FlashSelfAttention(nn.Module):
         
         qkv = self.c_attn(x)
         
-        q, k, v = qkv.split(self.n_embd, dim=2)
+        q, k, v = qkv.split(self.embd_dim, dim=2)
         
         k = k.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) ## (B, nh,  T, hs)
         q = q.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) ## (B, nh,  T, hs)

@@ -4,7 +4,7 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from model_training.framework.model.load_model.configs.decoder import DecoderConfig
+from model_training.framework.model.load_model.configs.components.decoder import DecoderConfig
 
 
 class SwiGLU(nn.Module):

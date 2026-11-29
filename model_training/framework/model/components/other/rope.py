@@ -3,7 +3,7 @@ import torch
 import torch.nn as nn
 from torch import Tensor
 
-from model_training.framework.model.load_model.configs.attention import RotaryEmbeddingConfig
+from model_training.framework.model.load_model.configs.components.attention import RotaryEmbeddingConfig
 
 class RotaryPositionEmbedding(nn.Module):
     

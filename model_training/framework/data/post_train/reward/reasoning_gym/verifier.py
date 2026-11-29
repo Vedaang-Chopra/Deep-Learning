@@ -5,7 +5,7 @@ from fractions import Fraction
 import numpy as np
 from collections import Counter
 
-from inference import generate_rollouts
+
 OPERATORS = {
     ast.Add: operator.add,
     ast.Sub: operator.sub,
@@ -74,27 +74,3 @@ def reward_function(response, sample):
     except Exception:
         return 0.0
     
-    
-def evaluate_dataset(model, tokenizer, dataset, device, n_rollouts=8):
-    results = []
-
-    for i in range(len(dataset)):
-        sample = dataset[i]
-
-        responses, lengths = generate_rollouts(model, tokenizer, sample, device, n=n_rollouts)
-
-        rewards = [
-            reward_function(r, sample)
-            for r in responses
-        ]
-
-        results.append({
-            "question_id": i,
-            "pass@1": np.mean(rewards),
-            "pass@8": max(rewards),
-            "avg_tokens": np.mean(lengths),
-            "reward_std": np.std(rewards),
-            "mixed_group": min(rewards) != max(rewards)
-        })
-
-    return pd.DataFrame(results)

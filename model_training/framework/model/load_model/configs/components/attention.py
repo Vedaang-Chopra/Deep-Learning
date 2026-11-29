@@ -40,6 +40,21 @@ class AttentionConfig:
         self.validate()
 
     @property
+    def embd_dim(self) -> int:
+        """Compatibility alias used by the existing embedding component."""
+        return self.hidden_size
+    
+    @property
+    def context_len(self) -> int:
+        """Compatibility alias used by the existing embedding component."""
+        return self.max_position_embeddings
+    
+    @property
+    def n_head(self) -> int:
+        """Compatibility alias used by the existing embedding component."""
+        return self.num_attention_heads
+    
+    @property
     def head_dim(self) -> int:
         return self.hidden_size // self.num_attention_heads
 

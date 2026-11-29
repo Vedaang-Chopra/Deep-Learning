@@ -7,11 +7,11 @@ Notebook usage::
     )
 """
 
-from .attention import AttentionConfig, RotaryEmbeddingConfig
-from .decoder import DecoderConfig, TransformerConfig
-from .embedding import TokenEmbeddingConfig, VisionEmbeddingConfig
-from .encoder import TransformerEncoderConfig
-from .ffn import FFNConfig
+from .components.attention import AttentionConfig, RotaryEmbeddingConfig
+from .components.decoder import DecoderConfig, TransformerConfig
+from .components.embedding import TokenEmbeddingConfig, VisionEmbeddingConfig
+from .components.encoder import TransformerEncoderConfig
+from .components.ffn import FFNConfig
 from .gpt2 import GPT2Config, load_model_config
 from .qwen3 import Qwen3ModelConfig
 from .siglip import SiglipVisionConfig

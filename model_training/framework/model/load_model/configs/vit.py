@@ -2,10 +2,10 @@
 
 from dataclasses import dataclass, field
 
-from .attention import AttentionConfig
-from .embedding import VisionEmbeddingConfig
-from .encoder import TransformerEncoderConfig
-from .ffn import FFNConfig
+from .components.attention import AttentionConfig
+from .components.embedding import VisionEmbeddingConfig
+from .components.encoder import TransformerEncoderConfig
+from .components.ffn import FFNConfig
 
 
 @dataclass(frozen=True)

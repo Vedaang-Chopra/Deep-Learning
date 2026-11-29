@@ -1,5 +1,5 @@
 from datasets import load_dataset, Dataset
-
+import reasoning_gym
 
 def return_dataset(dataset_id):
     dataset = load_dataset(dataset_id, split="train", streaming=True)
@@ -23,5 +23,22 @@ def return_dataset(dataset_id):
 # print(sample.keys())
 # print(f"{sample["problem"]}")
 # print(f"{sample["solution"]}")
+
+
+
+
+def create_dataset(n_numbers, size, seed):
+    return reasoning_gym.create_dataset(
+        "countdown",
+        size=size,
+        seed=seed,
+        min_numbers=n_numbers,
+        max_numbers=n_numbers,
+        min_value=1,
+        max_value=30,
+        min_target=10,
+        max_target=100
+    )
+
 
 

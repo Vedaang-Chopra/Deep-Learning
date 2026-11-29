@@ -11,7 +11,7 @@ from model_training.framework.model.load_model.configs.gpt2 import (
     load_model_config,
     model_configs,
 )
-from model_training.framework.model.load_model.configs.decoder import TransformerConfig
+from model_training.framework.model.load_model.configs.components.decoder import TransformerConfig
 
 __all__ = [
     "BASE_CONFIG", "DEFAULT_MODEL_TYPE", "MODEL_CONFIGS", "GPT2Config",

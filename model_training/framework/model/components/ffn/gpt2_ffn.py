@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 
 from model_training.framework.model.load_model.configs.gpt2 import GPT2Config
-from model_training.framework.model.load_model.configs.ffn import FFNConfig
+from model_training.framework.model.load_model.configs.components.ffn import FFNConfig
 
 
 

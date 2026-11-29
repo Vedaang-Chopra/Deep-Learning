@@ -7,7 +7,7 @@ from torch import Tensor
 from model_training.framework.model.components.attention.mha import CausalMultiHeadAttention, KVCache
 from model_training.framework.model.components.ffn.swiglu import SwiGLU
 from model_training.framework.model.components.other.normalization.rms_norm import RMSNorm
-from model_training.framework.model.load_model.configs.decoder import DecoderConfig
+from model_training.framework.model.load_model.configs.components.decoder import DecoderConfig
 
 
 

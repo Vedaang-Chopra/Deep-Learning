@@ -2,9 +2,9 @@
 
 from dataclasses import dataclass
 
-from .attention import AttentionConfig
-from .embedding import TokenEmbeddingConfig
-from .ffn import FFNConfig
+from .components.attention import AttentionConfig
+from .components.embedding import TokenEmbeddingConfig
+from .components.ffn import FFNConfig
 
 
 DEFAULT_MODEL_TYPE = "gpt2-small"
