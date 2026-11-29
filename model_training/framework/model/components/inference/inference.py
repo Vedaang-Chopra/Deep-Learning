@@ -70,3 +70,32 @@ def gen_sample(model, input_batch, max_new_tokens, context_len):
             xcol = torch.gather(topk_indices, -1, next_token)
             input_batch = torch.cat((input_batch, xcol), dim=1)
     return input_batch
+
+
+
+
+@torch.inference_mode()
+def generate_hf_rollout(model, tokenizer, sample, content, DEVICE, n=8):
+
+    messages = [{"role": "user", "content": content}]
+
+    prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+
+    inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(DEVICE)
+
+    outputs = model.generate(
+        **inputs, max_new_tokens=1024, do_sample=True, temperature=0.8,
+        top_p=1.0, top_k=0,
+        num_return_sequences=n, pad_token_id=tokenizer.pad_token_id)
+
+    generated = outputs[:, inputs.input_ids.shape[1]:]
+    responses = tokenizer.batch_decode( generated, skip_special_tokens=True)
+
+    eos_ids = model.generation_config.eos_token_id
+    eos_ids = {eos_ids} if isinstance(eos_ids, int) else set(eos_ids or [])
+
+    lengths = []
+    for row in generated.tolist():
+        length = next((i + 1 for i, token in enumerate(row) if token in eos_ids), len(row))
+        lengths.append(length)
+    return responses, lengths
