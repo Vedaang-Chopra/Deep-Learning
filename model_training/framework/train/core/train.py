@@ -101,7 +101,9 @@ def train_model(model, train_components, train_config, logger=None, accelerator:
 
             # batch = train_components.dataloader.next_batch()
             batch = next_batch()
-            if isinstance(batch, (tuple, list)) and batch and hasattr(batch[0], "shape"):
+            if isinstance(batch, list):
+                items_processed += len(batch)
+            elif isinstance(batch, tuple) and batch and hasattr(batch[0], "shape"):
                 items_processed += batch[0].shape[0]
             
             ## Step-3a: - Do the Forward Pass
