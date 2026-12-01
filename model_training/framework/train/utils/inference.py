@@ -25,6 +25,11 @@ class RolloutBatch:
 def tokenize_prompts(tokenizer, content, device):
     if isinstance(content, str):
         content = [content]
+    elif content and isinstance(content[0], dict):
+        conversations = [content]
+    else:
+        conversations = [[{"role": "user", "content": text}]
+            for text in content ]
     
     prompts = [tokenizer.apply_chat_template([{"role": "user", "content": text}],
                                             tokenize=False,
