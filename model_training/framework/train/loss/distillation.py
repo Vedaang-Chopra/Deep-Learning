@@ -7,6 +7,23 @@ from torch.nn import functional as F
 
 
 
+def _reduce_loss(loss, mask=None, reduction="mean"):
+    if mask is not None:
+        if mask.shape != loss.shape:
+            raise ValueError("Loss and mask shapes must match.")
+        mask = mask.bool()
+        loss = loss.masked_fill(~mask, 0.0)
+    if reduction == "none":
+        return loss
+    if reduction == "sum":
+        return loss.sum()
+    if reduction == "mean":
+        count = loss.numel() if mask is None else mask.sum()
+        if count == 0:
+            raise ValueError("No valid response tokens.")
+        return loss.sum() / count
+    raise ValueError(f"Invalid reduction: {reduction}")
+
 def _log_probs(student_logits: torch.Tensor, teacher_logits: torch.Tensor):
     if student_logits.shape != teacher_logits.shape:
         raise ValueError(
@@ -19,24 +36,13 @@ def _log_probs(student_logits: torch.Tensor, teacher_logits: torch.Tensor):
     teacher_log_probs = F.log_softmax(teacher_logits.float(), dim=-1)
     return student_log_probs, teacher_log_probs
 
+def reverse_kl(student_logits, teacher_logits, mask=None, reduction="mean"):
+    s, t = _log_probs(student_logits, teacher_logits)
+    tokenwise_kl = (s.exp() * (s - t)).sum(dim=-1)
+    return _reduce_loss(tokenwise_kl, mask, reduction)
 
-def reverse_kl(
-    student_logits: torch.Tensor,
-    teacher_logits: torch.Tensor,
-) -> torch.Tensor:
-    """Return mean KL(student || teacher) over all non-vocabulary positions."""
-    student_log_probs, teacher_log_probs = _log_probs(student_logits, teacher_logits)
-    student_probs = student_log_probs.exp()
-    tokenwise_kl = (student_probs * (student_log_probs - teacher_log_probs)).sum(dim=-1)
-    return tokenwise_kl.mean()
+def forward_kl(student_logits, teacher_logits, mask=None, reduction="mean"):
+    s, t = _log_probs(student_logits, teacher_logits)
+    tokenwise_kl = (t.exp() * (t - s)).sum(dim=-1)
+    return _reduce_loss(tokenwise_kl, mask, reduction)
 
-
-def forward_kl(
-    student_logits: torch.Tensor,
-    teacher_logits: torch.Tensor,
-) -> torch.Tensor:
-    """Return mean KL(teacher || student) over all non-vocabulary positions."""
-    student_log_probs, teacher_log_probs = _log_probs(student_logits, teacher_logits)
-    teacher_probs = teacher_log_probs.exp()
-    tokenwise_kl = (teacher_probs * (teacher_log_probs - student_log_probs)).sum(dim=-1)
-    return tokenwise_kl.mean()

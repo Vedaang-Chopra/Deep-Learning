@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 import torch 
-
+from torch.nn import functional as F
 
 
 
@@ -27,9 +27,9 @@ def tokenize_prompts(tokenizer, content, device):
     prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
     return tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(device)
 
+## More for the purpose of generating Rollouts -> Understand the masking part first
 @torch.no_grad()
 def generate_hf_trajectory(model, inputs, **generation_kwargs):
-    
     prompt_length = inputs["input_ids"].shape[1]
     trajectory = model.generate(**inputs, **generation_kwargs, return_dict_in_generate=False)
 
@@ -53,6 +53,8 @@ def generate_hf_trajectory(model, inputs, **generation_kwargs):
         prompt_length=prompt_length
     )
 
+
+## More for the purpose of string understanding and doing inference 
 def generate_hf_rollout(model, tokenizer, content, DEVICE, n=8):
     inputs = tokenize_prompts(tokenizer, content, DEVICE)
     rollout = generate_hf_trajectory(
