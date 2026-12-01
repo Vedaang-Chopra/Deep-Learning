@@ -17,4 +17,4 @@ class RMSNorm(nn.Module):
     def forward(self, x:Tensor)-> Tensor:
         ## (1, 1, Dim) or Dim * (B, Seq_Len, Dim) -> (B, Seq_Len, Dim)
         return (self.weight * self._norm(x.float())).type_as(x)
-    
+

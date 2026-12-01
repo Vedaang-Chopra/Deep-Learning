@@ -4,15 +4,24 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from model_training.framework.model.load_model.configs.components.decoder import DecoderConfig
+from model_training.framework.model.load_model.configs.components.ffn import FFNConfig
 
 
 class SwiGLU(nn.Module):
-    def __init__(self, config: DecoderConfig) -> None:
+    def __init__(self, config:FFNConfig) -> None:
         super().__init__()
-        self.w1 = nn.Linear(config.d_model, config.d_ff, bias=False)
-        self.w3 = nn.Linear(config.d_model, config.d_ff, bias=False)
-        self.w2 = nn.Linear(config.d_ff, config.d_model, bias=False)
+        
+        ## Step-1: - Define the constants 
+        self.h_dim = config.hidden_size
+        self.int_dim = config.intermediate_size
+        
+        
+        self.w1 = nn.Linear(self.h_dim, self.int_dim, bias=False)
+        self.w3 = nn.Linear(self.h_dim, self.int_dim, bias=False)
+        self.w2 = nn.Linear(self.int_dim, self.h_dim, bias=False)
 
     def forward(self, x: Tensor) -> Tensor:
-        return self.w2(F.silu(self.w1(x)) * self.w3(x))
+        gate = F.silu(self.w1(x))
+        up = self.w3(x)
+        
+        return self.w2(gate * up)

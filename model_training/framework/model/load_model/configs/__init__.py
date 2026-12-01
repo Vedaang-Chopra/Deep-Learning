@@ -15,6 +15,7 @@ from .components.ffn import FFNConfig
 from .gpt2 import GPT2Config, load_model_config
 from .qwen3 import Qwen3ModelConfig
 from .siglip import SiglipVisionConfig
+from .deepseek import DeepSeekV3Config
 from .vit import VisionTransformerConfig
 
 __all__ = [
@@ -22,6 +23,7 @@ __all__ = [
     "DecoderConfig",
     "FFNConfig",
     "GPT2Config",
+    "DeepSeekV3Config",
     "Qwen3ModelConfig",
     "RotaryEmbeddingConfig",
     "SiglipVisionConfig",

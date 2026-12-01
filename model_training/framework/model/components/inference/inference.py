@@ -73,14 +73,11 @@ def gen_sample(model, input_batch, max_new_tokens, context_len):
 
 
 
-
 @torch.inference_mode()
 def generate_hf_rollout(model, tokenizer, content, DEVICE, n=8):
 
     messages = [{"role": "user", "content": content}]
-
     prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
-
     inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(DEVICE)
 
     outputs = model.generate(

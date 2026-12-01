@@ -43,3 +43,5 @@ class VisionEmbeddingConfig:
     @property
     def num_positions(self) -> int:
         return self.num_patches + int(self.use_cls_token)
+
+
