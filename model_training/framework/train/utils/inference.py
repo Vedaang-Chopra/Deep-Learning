@@ -23,9 +23,14 @@ class RolloutBatch:
 
 
 def tokenize_prompts(tokenizer, content, device):
-    messages = [{"role": "user", "content": content}]
-    prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
-    return tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(device)
+    if isinstance(content, str):
+        content = [content]
+    
+    prompts = [tokenizer.apply_chat_template([{"role": "user", "content": text}],
+                                            tokenize=False,
+                                            add_generation_prompt=True,
+                                            enable_thinking=False) for text in content]
+    return tokenizer(prompts, padding=True, return_tensors="pt", add_special_tokens=False).to(device)
 
 ## More for the purpose of generating Rollouts -> Understand the masking part first
 @torch.no_grad()
@@ -88,3 +93,6 @@ def get_token_log_probs(logits, token_ids):
 def get_entropy(logits):
     log_probs = get_log_probs(logits)
     return -(log_probs.exp() * log_probs).sum(dim=-1)
+
+
+
